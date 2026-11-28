@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/table';
 import { OverbookingMarkBadge } from '@/features/operational-optimization/components/OverbookingMarkBadge';
 import { ScoreList } from '@/features/reservation-risk/components/ScoreList';
+import { ImportedBadge } from '@/features/reservations/components/ImportedBadge';
 import { ReservationStatusBadge } from '@/features/reservations/components/ReservationStatusBadge';
 import { formatReservationLabel } from '@/features/reservations/model/labels';
 import type { ReservationRowView } from '@/features/reservations/model/row-view';
@@ -77,6 +78,7 @@ export function ReservationsTable({
                   rescheduled={row.rescheduled}
                 />
                 <OverbookingMarkBadge summary={row.overbooking} onlyWhenEnabled />
+                {row.imported && <ImportedBadge />}
               </div>
             </TableCell>
             <TableCell>

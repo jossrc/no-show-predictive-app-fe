@@ -27,8 +27,12 @@ function BrandMark() {
 export function AppHeader({ toolsSlot, environmentLabel }: AppHeaderProps) {
   return (
     <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur supports-backdrop-filter:bg-card/85">
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:gap-8 sm:px-6 lg:px-8">
-        <Link href="/reservations" className="flex shrink-0 items-center gap-2.5 rounded-lg">
+      {/* En móvil la navegación ocupa una segunda fila completa: las cuatro opciones siempre visibles. */}
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 px-4 sm:px-6 md:h-14 md:flex-nowrap md:gap-x-6 lg:gap-x-8 lg:px-8">
+        <Link
+          href="/reservations"
+          className="flex h-14 shrink-0 items-center gap-2.5 rounded-lg md:h-auto"
+        >
           <BrandMark />
           <span className="hidden text-[15px] font-semibold tracking-tight sm:inline">
             Agenda Predictiva

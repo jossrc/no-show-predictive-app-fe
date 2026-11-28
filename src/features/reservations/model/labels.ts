@@ -1,5 +1,5 @@
 import type { ExperimentalRiskLevel } from '@/features/reservation-risk/api/experimental-risk.contract';
-import type { ReservationStatus } from '@/features/reservations/api/contract';
+import type { ReservationOrigin, ReservationStatus } from '@/features/reservations/api/contract';
 import type { ListableStatus, SortField } from '@/features/reservations/model/list-query';
 import { formatLimaDateTime } from '@/lib/dates/lima';
 
@@ -41,6 +41,17 @@ export const STALE_CLASSIFICATION_TEXT =
   'La información de esta cita podría requerir actualización.';
 
 export const RESCHEDULED_TEXT = 'Reprogramación detectada';
+
+export const RESERVATION_ORIGIN_LABELS: Readonly<Record<ReservationOrigin, string>> = {
+  SOURCE: 'Sistema de agendamiento',
+  IMPORT: 'Importación de archivo',
+};
+
+/** Identificación discreta de las reservas incorporadas desde un archivo. */
+export const IMPORTED_BADGE_TEXT = 'Importada';
+
+export const IMPORTED_PREDICTION_NOTE =
+  'Esta reserva se incorporó desde un archivo. Puede consultarse con normalidad, pero la estimación solo se calcula si existe evidencia suficiente del momento en que se reservó.';
 
 export function formatReservationLabel(reservationId: string): string {
   return `Reserva #${reservationId}`;

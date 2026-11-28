@@ -1,5 +1,6 @@
 import { OverbookingMarkBadge } from '@/features/operational-optimization/components/OverbookingMarkBadge';
 import { ScoreList } from '@/features/reservation-risk/components/ScoreList';
+import { ImportedBadge } from '@/features/reservations/components/ImportedBadge';
 import { DetailLink } from '@/features/reservations/components/ReservationsTable';
 import { ReservationStatusBadge } from '@/features/reservations/components/ReservationStatusBadge';
 import { formatClientLabel } from '@/features/reservations/model/labels';
@@ -34,6 +35,7 @@ export function ReservationsCardList({ rows }: { rows: ReservationRowView[] }) {
               {row.clinicLabel} · {formatClientLabel(row.clientId)}
             </span>
             <OverbookingMarkBadge summary={row.overbooking} onlyWhenEnabled />
+            {row.imported && <ImportedBadge />}
           </div>
           <div className="mt-auto flex items-end justify-between gap-3 pt-1">
             <div className="min-w-0">

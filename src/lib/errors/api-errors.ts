@@ -69,3 +69,33 @@ export function invalidInputFailure(): ApiFailure {
     requestId: null,
   });
 }
+
+/** Route Handler invocado desde otro origen o host: se rechaza antes de contactar al backend. */
+export function forbiddenRequestFailure(): ApiFailure {
+  return failure({
+    kind: 'invalid_input',
+    status: 403,
+    code: 'FORBIDDEN_REQUEST',
+    message: 'La solicitud no proviene de la aplicación.',
+    requestId: null,
+  });
+}
+
+/** Rechazo local de una solicitud de archivo (antes de contactar al backend). */
+export function invalidFileRequestFailure(
+  status: number,
+  code: string,
+  message: string,
+): ApiFailure {
+  return failure({ kind: 'invalid_input', status, code, message, requestId: null });
+}
+
+/** Estado HTTP con el que un Route Handler propio informa un fallo al navegador. */
+export function failureHttpStatus(error: ApiError): number {
+  // Un 2xx fuera de contrato (`invalid_response`) nunca se informa como éxito.
+  if (error.status !== null && error.status >= 400) return error.status;
+  if (error.kind === 'timeout') return 504;
+  if (error.kind === 'configuration') return 500;
+  if (error.kind === 'invalid_input') return 400;
+  return 502;
+}

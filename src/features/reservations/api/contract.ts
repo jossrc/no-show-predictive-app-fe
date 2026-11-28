@@ -26,6 +26,9 @@ import {
  *
  * Sprint 02 agrega de forma ADITIVA `overbooking`, `attendanceOutcome` y `spaceRecoveryOutcome`
  * (OperationalStatusHttp.ts) a cada fila y al detalle; el resto del contrato no cambia.
+ *
+ * La procedencia (`origin`, `importBatchId`) también es aditiva: versiones del backend sin
+ * importación no la envían. Su ausencia significa «procedencia no informada», nunca `SOURCE`.
  */
 
 export const reservationStatusSchema = z.enum(['SCHEDULED', 'CANCELLED', 'PAST']);
@@ -33,6 +36,16 @@ export type ReservationStatus = z.infer<typeof reservationStatusSchema>;
 
 export const sourceFreshnessSchema = z.enum(['CURRENT', 'STALE_CLASSIFICATION']);
 export type SourceFreshness = z.infer<typeof sourceFreshnessSchema>;
+
+/** `SOURCE`: sistema de agendamiento · `IMPORT`: incorporada desde un archivo CSV/Excel. */
+export const reservationOriginSchema = z.enum(['SOURCE', 'IMPORT']);
+export type ReservationOrigin = z.infer<typeof reservationOriginSchema>;
+
+export const reservationOriginFields = {
+  origin: reservationOriginSchema.optional(),
+  /** Lote de importación de procedencia; null si `origin = SOURCE`. */
+  importBatchId: z.string().nullable().optional(),
+};
 
 /** Los identificadores BIGINT llegan como cadenas y se conservan como cadenas. */
 const reservationBaseSchema = z.object({
@@ -46,6 +59,7 @@ const reservationBaseSchema = z.object({
   hasRescheduleEvent: z.boolean(),
   classificationCutoffAt: nullableIsoDateTimeSchema,
   sourceFreshness: sourceFreshnessSchema,
+  ...reservationOriginFields,
   ...operationalStatusFields,
 });
 

@@ -5,9 +5,14 @@ import { RefreshButton } from '@/components/shared/RefreshButton';
 import { SectionCard } from '@/components/shared/SectionCard';
 import type { ReservationDetail } from '@/features/reservations/api/contract';
 import { detailDiagnostics } from '@/features/reservations/model/diagnostics';
-import { STALE_CLASSIFICATION_TEXT } from '@/features/reservations/model/labels';
+import {
+  IMPORTED_PREDICTION_NOTE,
+  RESERVATION_ORIGIN_LABELS,
+  STALE_CLASSIFICATION_TEXT,
+} from '@/features/reservations/model/labels';
 import type { ApiResult } from '@/lib/api/result';
 import { formatLimaDateTime } from '@/lib/dates/lima';
+import { cn } from '@/lib/utils';
 
 const TITLE = 'Información de la cita';
 
@@ -40,10 +45,16 @@ export function ReservationFacts({ detail }: { detail: ApiResult<ReservationDeta
   }
 
   const reservation = detail.data;
+  const origin = reservation.origin;
   return (
     <SectionCard title={TITLE} actions={diagnostics}>
       <div className="space-y-4">
-        <dl className="grid gap-4 text-sm sm:grid-cols-3">
+        <dl
+          className={cn(
+            'grid gap-4 text-sm',
+            origin ? 'sm:grid-cols-2 xl:grid-cols-4' : 'sm:grid-cols-3',
+          )}
+        >
           <Fact term="Cliente" value={`#${reservation.clientId}`} />
           <Fact
             term="Reserva creada"
@@ -57,7 +68,10 @@ export function ReservationFacts({ detail }: { detail: ApiResult<ReservationDeta
             term="Reprogramación detectada"
             value={reservation.hasRescheduleEvent ? 'Sí' : 'No'}
           />
+          {/* Sin procedencia informada (backend anterior) no se presume ningún origen. */}
+          {origin && <Fact term="Origen" value={RESERVATION_ORIGIN_LABELS[origin]} />}
         </dl>
+        {origin === 'IMPORT' && <Notice>{IMPORTED_PREDICTION_NOTE}</Notice>}
         {reservation.sourceFreshness === 'STALE_CLASSIFICATION' && (
           <Notice>{STALE_CLASSIFICATION_TEXT}</Notice>
         )}

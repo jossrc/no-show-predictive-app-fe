@@ -11,6 +11,11 @@ sobreasignación (HU-06), resultado real de la cita y comparación con la predic
 espacios recuperados (HU-08). Ver [la implementación](docs/sprint-02/frontend-implementation.md)
 y [la matriz de aceptación](docs/sprint-02/frontend-acceptance.md).
 
+Importación de reservas (`/reservation-import`, archivos CSV/XLSX) y retención de clientes
+(`/customer-retention`: clientes prioritarios de las próximas 72 horas, exportación CSV y registro
+de acciones de retención). Ver
+[la implementación](docs/reservation-import-and-retention/frontend-implementation.md).
+
 Las estimaciones son **exploratorias** (`EXPLORATORY_NOT_VALIDATED`): no hay niveles de riesgo
 aprobados ni uso operativo. Detalles en [docs/frontend-sprint-01.md](docs/frontend-sprint-01.md),
 [la matriz de aceptación](docs/sprint-01-frontend-acceptance.md) y
@@ -36,7 +41,9 @@ FASTIFY_API_BASE_URL=http://127.0.0.1:3000
 FASTIFY_INTERNAL_API_KEY=<clave interna ORIGINAL de Fastify, no el hash INTERNAL_API_KEY_SHA256>
 ```
 
-La clave solo se lee en el servidor de Next.js; nunca usar `NEXT_PUBLIC_`.
+La clave solo se lee en el servidor de Next.js; nunca usar `NEXT_PUBLIC_`. Opcional:
+`RESERVATION_IMPORT_MAX_FILE_BYTES` (límite local de importación, por defecto 5 MiB; debe coincidir
+con el del backend).
 
 ### Modo de presentación (`APP_ENV`)
 
@@ -92,6 +99,7 @@ sobre reservas reales sin decidir conscientemente sus efectos de persistencia.
 | `npm run format` / `npm run format:check` | Prettier                                               |
 | `npm run typecheck`                       | Tipos de rutas + TypeScript 7                          |
 | `npm test` / `npm run test:coverage`      | Vitest (unidad, integración HTTP con MSW, componentes) |
+| `npm run test:sprint3`                    | Solo importación de reservas y retención de clientes   |
 | `npm run test:e2e`                        | Playwright (`mock`, `APP_ENV=production`)              |
 | `npm run check`                           | Lint, formato, tipos, pruebas y build                  |
 
@@ -104,8 +112,11 @@ Playwright necesita el puerto 3001 libre (detener `npm run dev`) y Chromium
 src/
   app/(workspace)/reservations/            listado, [reservationId] detalle, loading/error/not-found
   app/(workspace)/operational-optimization/ HU-06/07/08: alto riesgo y seguimiento operativo
+  app/(workspace)/customer-retention/      clientes prioritarios, export/route.ts (CSV)
+  app/(workspace)/reservation-import/      importación CSV/XLSX, upload/route.ts (multipart)
   components/{layout,shared,ui}/           shell, componentes reutilizables, primitivas shadcn
-  features/{reservations,reservation-risk,client-history,prediction-models,operational-optimization}/
+  features/{reservations,reservation-risk,client-history,prediction-models,operational-optimization,
+            customer-retention,reservation-import}/
     api/        contratos Zod, acceso server-only y Server Actions
     model/      transformaciones puras y textos de presentación
     components/ vistas de la funcionalidad

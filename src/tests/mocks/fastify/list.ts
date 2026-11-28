@@ -9,6 +9,7 @@ import {
   toListItem,
   XGB,
 } from '@/tests/mocks/fastify/fixtures/reservations';
+import { importedReservations } from '@/tests/mocks/fastify/mock-reservations';
 import { operationalStatusFor } from '@/tests/mocks/fastify/operational-routes';
 import { mockError, mockOk, type MockResponse } from '@/tests/mocks/fastify/responses';
 
@@ -131,7 +132,8 @@ export function listMockReservations(params: URLSearchParams, now: Date): MockRe
   const clinicId = params.get('clinicId');
   const limit = Number(params.get('limit') ?? '25');
   const modelKey = selectedModel(params);
-  const filtered = MOCK_RESERVATIONS.filter(
+  // Fuente sintética + reservas importadas en el proceso (mismo listado y mismo keyset).
+  const filtered = [...MOCK_RESERVATIONS, ...importedReservations()].filter(
     (item) =>
       item.status === (params.get('status') ?? 'SCHEDULED') &&
       matchesExperimentalLevel(item, params) &&

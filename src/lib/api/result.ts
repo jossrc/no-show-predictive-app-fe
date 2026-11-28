@@ -28,6 +28,24 @@ export type ApiErrorKind =
   /** Entrada rechazada por la validación del servidor Next.js antes de llamar al backend. */
   | 'invalid_input';
 
+/**
+ * Datos de `error.details` que la interfaz necesita para orientar a la persona. Se conservan por
+ * lista blanca y con tipos verificados: el resto de los detalles del backend se descarta.
+ */
+export interface ApiErrorDetails {
+  /** Columnas faltantes o repetidas de un archivo de importación. */
+  columns?: string[];
+  /** Cantidad máxima de filas por archivo informada por el backend. */
+  maxRows?: number;
+  /** Registro de retención existente con otra predicción (409). */
+  existingContact?: {
+    contactId: string;
+    contactedAt: string;
+    modelKey: string;
+    predictionRunId: string;
+  };
+}
+
 export interface ApiError {
   kind: ApiErrorKind;
   status: number | null;
@@ -36,6 +54,8 @@ export interface ApiError {
   requestId: string | null;
   reasons: ApiReason[];
   fieldErrors: ApiFieldError[];
+  /** Solo presente cuando el backend informó alguno de los detalles admitidos. */
+  details?: ApiErrorDetails;
 }
 
 export interface ApiSuccess<T> {

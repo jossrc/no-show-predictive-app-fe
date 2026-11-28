@@ -17,6 +17,8 @@ export interface ReservationRowView {
   status: ReservationStatus;
   stale: boolean;
   rescheduled: boolean;
+  /** `origin = IMPORT`; sin procedencia informada no se marca. */
+  imported: boolean;
   scores: ScoreView[];
   /** Marca HU-06 (null si el almacén de la app no respondió). */
   overbooking: OverbookingSummary | null;
@@ -38,6 +40,7 @@ export function toReservationRowView(
     status: item.reservationStatus,
     stale: item.sourceFreshness === 'STALE_CLASSIFICATION',
     rescheduled: item.hasRescheduleEvent,
+    imported: item.origin === 'IMPORT',
     // Una probabilidad solo se muestra si existe un score persistido; nunca 0 % por omisión.
     scores: toScoreViews(item.risk.probabilities, context.selectedModelKey, context.catalog),
     overbooking: item.overbooking,

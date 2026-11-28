@@ -71,6 +71,8 @@ export function detailDiagnostics(detail: ApiResult<ReservationDetail>): Diagnos
       ['sourceStatus', reservation?.sourceStatus],
       ['sourceFreshness', reservation?.sourceFreshness],
       ['sourceClassification', reservation?.sourceClassification],
+      ['origin', reservation ? (reservation.origin ?? 'no informado') : null],
+      ['importBatchId', reservation?.importBatchId],
       ['classificationCutoffAt', reservation?.classificationCutoffAt],
       ['hasUsableSnapshot', reservation?.hasUsableSnapshot],
       ['Scores persistidos', reservation?.scores.length],

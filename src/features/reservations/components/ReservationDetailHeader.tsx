@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/shared/PageHeader';
 import { RefreshButton } from '@/components/shared/RefreshButton';
 import { OverbookingMarkBadge } from '@/features/operational-optimization/components/OverbookingMarkBadge';
 import type { ReservationDetail } from '@/features/reservations/api/contract';
+import { ImportedBadge } from '@/features/reservations/components/ImportedBadge';
 import { ReservationStatusBadge } from '@/features/reservations/components/ReservationStatusBadge';
 import { formatClinicLabel } from '@/features/reservations/model/labels';
 import { backLinkLabel } from '@/features/reservations/model/list-url';
@@ -49,6 +50,7 @@ export function ReservationDetailHeader({ reservationId, backHref, detail }: Pro
               rescheduled={reservation.hasRescheduleEvent}
             />
             <OverbookingMarkBadge summary={reservation.overbooking} onlyWhenEnabled />
+            {reservation.origin === 'IMPORT' && <ImportedBadge />}
           </>
         )
       }

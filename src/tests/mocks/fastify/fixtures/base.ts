@@ -82,8 +82,16 @@ export interface MockReservation {
   stale?: boolean;
   rescheduled?: boolean;
   operational?: MockOperationalSeed;
+  /** Procedencia (por defecto `SOURCE`); las reservas importadas indican su lote. */
+  origin?: 'SOURCE' | 'IMPORT';
+  importBatchId?: string | null;
+  /** Instantes absolutos (reservas importadas desde un archivo): reemplazan los relativos. */
+  fixedAppointmentAt?: string;
+  fixedBookingCreatedAt?: string;
 }
 
 export function appointmentAt(reservation: MockReservation, now: Date): string {
-  return limaInstant(reservation.dayOffset, reservation.time, now);
+  return (
+    reservation.fixedAppointmentAt ?? limaInstant(reservation.dayOffset, reservation.time, now)
+  );
 }
