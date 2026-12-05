@@ -30,7 +30,7 @@ export interface OperationalStore {
 const holder = globalThis as typeof globalThis & { __mockOperational?: OperationalStore };
 
 export const COMPARISON_NOTICE =
-  'Comparación descriptiva por algoritmo (binary_outcome_threshold_v1: probabilityNoShow >= 0.5 ⇒ inasistencia predicha). Umbral técnico provisional, no validado; no es evaluación científica final del modelo.';
+  'Comparación descriptiva por modelo (binary_outcome_threshold_v1): se considera inasistencia predicha cuando probabilityNoShow >= 0.5. Es un umbral de referencia para contrastar el resultado observado; no constituye una evaluación del desempeño del modelo.';
 
 export function nextId(store: OperationalStore): string {
   store.sequence += 1;

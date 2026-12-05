@@ -1,3 +1,4 @@
+import { RELATIVE_BAND_LABELS } from '@/features/prediction-models/model/validation-messages';
 import type { ExperimentalRiskLevel } from '@/features/reservation-risk/api/experimental-risk.contract';
 import type { ReservationOrigin, ReservationStatus } from '@/features/reservations/api/contract';
 import type { ListableStatus, SortField } from '@/features/reservations/model/list-query';
@@ -20,21 +21,12 @@ export const SORT_FIELD_LABELS: Readonly<Record<SortField, string>> = {
   experimentalRisk: 'Banda relativa',
 };
 
-export const EXPERIMENTAL_RISK_LABELS: Readonly<Record<ExperimentalRiskLevel, string>> = {
-  LOW: 'Banda relativa: Bajo',
-  MEDIUM: 'Banda relativa: Medio',
-  HIGH: 'Banda relativa: Alto',
-};
-
 /** Opciones del filtro: el campo ya indica que son bandas relativas. */
-export const RELATIVE_BAND_OPTION_LABELS: Readonly<Record<ExperimentalRiskLevel, string>> = {
-  LOW: 'Bajo',
-  MEDIUM: 'Medio',
-  HIGH: 'Alto',
-};
+export const RELATIVE_BAND_OPTION_LABELS = RELATIVE_BAND_LABELS;
 
+/** «Banda relativa: Alto», a partir de las etiquetas centralizadas. */
 export function formatRelativeBand(level: ExperimentalRiskLevel): string {
-  return EXPERIMENTAL_RISK_LABELS[level];
+  return `Banda relativa: ${RELATIVE_BAND_LABELS[level]}`;
 }
 
 export const STALE_CLASSIFICATION_TEXT =

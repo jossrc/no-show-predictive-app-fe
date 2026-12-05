@@ -21,8 +21,8 @@ export const INELIGIBILITY_MESSAGES = {
   RESERVATION_NOT_SCHEDULED: 'La reserva no está programada (cancelada o pasada)',
   APPOINTMENT_NOT_FUTURE: 'La cita ya comenzó o pasó',
   NOT_SCORED: 'La reserva no tiene predicciones persistidas',
-  EXPERIMENTAL_BAND_UNAVAILABLE: 'La predicción no tiene banda experimental research v2',
-  PREDICTION_NOT_HIGH: 'La banda experimental de la predicción no es Alta',
+  EXPERIMENTAL_BAND_UNAVAILABLE: 'La estimación no tiene una banda relativa asignada',
+  PREDICTION_NOT_HIGH: 'La banda relativa de la estimación no es Alta',
   PREDICTION_NOT_LATEST:
     'La predicción indicada no es la última del modelo para esta reserva; vuelva a consultar',
 } as const;

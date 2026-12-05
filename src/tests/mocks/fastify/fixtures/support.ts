@@ -31,7 +31,7 @@ export const MODEL_CATALOG = {
 export const ML_HEALTH = {
   service: 'ml',
   status: 'ok',
-  message: 'Servicio ML disponible para uso exploratorio',
+  message: 'Servicio de predicción disponible',
   servingStatus: 'EXPLORATORY_NOT_VALIDATED',
   operationalUseAllowed: false,
 };

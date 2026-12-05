@@ -35,7 +35,7 @@ const CONFIG_MESSAGES: Record<ConfigProblem, string> = {
     'Falta FASTIFY_INTERNAL_API_KEY en el entorno del servidor (.env.local). La credencial nunca se envía al navegador.',
   INVALID_BASE_URL: 'FASTIFY_API_BASE_URL no es una URL http(s) válida.',
   LIVE_DISABLED_IN_PRODUCTION:
-    'El modo LIVE está deshabilitado en producción hasta contar con autenticación y autorización aprobadas (HU-21/HU-22).',
+    'El modo LIVE está deshabilitado en producción hasta habilitar la autenticación y autorización de usuarios.',
   MOCK_DISABLED_IN_PRODUCTION: 'El modo mock solo se permite en entornos de prueba.',
 };
 

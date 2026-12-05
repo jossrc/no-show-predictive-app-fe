@@ -40,7 +40,7 @@ describe('Clientes prioritarios · datos por reserva', () => {
     expect(repeated).toHaveLength(2); // dos citas del mismo cliente: dos filas
     const first = within(rowOf(RETENTION_IDS.pendingRf)!);
     expect(first.getByText('Sede #7')).toBeVisible();
-    expect(first.getByText('Alto (exploratorio)')).toBeVisible();
+    expect(first.getByText('Alto')).toBeVisible();
     expect(first.getByText('Random Forest · 71.00 %')).toBeVisible();
     expect(first.getByText('Gestión pendiente')).toBeVisible();
     expect(first.getByText(/12 oct\. 2026 · 9:30 a\. m\./)).toBeVisible();
@@ -56,7 +56,9 @@ describe('Clientes prioritarios · datos por reserva', () => {
     expect(contacted.getByText(/^Registrada el /)).toBeVisible();
     expect(contacted.queryByRole('button', { name: /Registrar campaña/ })).not.toBeInTheDocument();
     expect(within(rowOf(RETENTION_IDS.imported)!).getByText('Importada')).toBeVisible();
-    expect(screen.getByText(/experimental y provisional/)).toBeVisible();
+    expect(
+      screen.getByText(/orienta la priorización; no es una certeza de inasistencia/),
+    ).toBeVisible();
     expect(screen.queryByText(/riesgo (alto|medio|bajo)$/i)).not.toBeInTheDocument();
   });
 
@@ -111,7 +113,7 @@ describe('Clientes prioritarios · filtros y paginación', () => {
 describe('Clientes prioritarios · estados diferenciados', () => {
   it.each([
     ['sin registros', { clinicId: '5' }, {}, 'No hay clientes prioritarios'],
-    ['sin política vigente', { clinicId: '998' }, {}, 'Sin política experimental vigente'],
+    ['sin política vigente', { clinicId: '998' }, {}, 'Clasificación por bandas no disponible'],
     [
       'almacén no disponible',
       { clinicId: '997' },
@@ -122,7 +124,10 @@ describe('Clientes prioritarios · estados diferenciados', () => {
     server.listPriorityClients.mockResolvedValue(ok(priorityListFixture(params, overrides)));
     await renderList(params);
     expect(screen.getByText(title)).toBeVisible();
-    for (const other of ['No hay clientes prioritarios', 'Sin política experimental vigente']) {
+    for (const other of [
+      'No hay clientes prioritarios',
+      'Clasificación por bandas no disponible',
+    ]) {
       if (other !== title) expect(screen.queryByText(other)).not.toBeInTheDocument();
     }
   });

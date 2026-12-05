@@ -47,8 +47,8 @@ describe('HU-06 · presentación de la marca', () => {
     const medium = overbookingFixture(MOCK_IDS.availableBoth);
     expect(canEnableOverbooking(medium)).toBe(false);
     expect(ineligibilityReasons(medium)).toEqual([
-      'Random Forest: La banda experimental de la predicción no es Alta',
-      'XGBoost: La banda experimental de la predicción no es Alta',
+      'Random Forest: La banda relativa de la estimación no es Alta',
+      'XGBoost: La banda relativa de la estimación no es Alta',
     ]);
     const forged = { ...medium, eligibility: { ...medium.eligibility, eligible: true } };
     expect(canEnableOverbooking(forged)).toBe(false);
@@ -65,7 +65,7 @@ describe('HU-06 · presentación de la marca', () => {
       modelKey: 'random_forest_full_v1',
       backHref: '/operational-optimization?from=2026-10-04&to=2026-10-31',
     });
-    expect(row.bandLabel).toBe('Alto (exploratorio)');
+    expect(row.bandLabel).toBe('Alto');
     expect(row.estimateText).toBe('Random Forest · 69.76 %');
     expect(row.time).toBe('10:00 a. m.');
     expect(row.detailHref).toContain('back=%2Foperational-optimization');

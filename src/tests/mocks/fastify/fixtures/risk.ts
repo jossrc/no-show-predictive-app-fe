@@ -52,7 +52,8 @@ function comparison(scores: MockScore[]) {
 }
 
 const STATUS_MESSAGES = {
-  AVAILABLE_EXPLORATORY: 'Estimaciones exploratorias guardadas; no validadas para uso operativo.',
+  AVAILABLE_EXPLORATORY:
+    'Estimaciones registradas por modelo como apoyo a la revisión manual; no habilitan acciones automáticas.',
   NOT_SCORED: 'La reserva no tiene estimaciones guardadas.',
   NOT_SCORABLE: 'La reserva no es evaluable con evidencia temporal de su creación.',
 } as const;

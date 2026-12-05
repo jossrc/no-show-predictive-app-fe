@@ -1,7 +1,7 @@
 import { resolveModelIdentity } from '@/features/prediction-models/model/model-identity';
 import {
-  EXPERIMENTAL_RISK_LABELS,
   formatClinicLabel,
+  formatRelativeBand,
   SORT_FIELD_LABELS,
   STATUS_FILTER_LABELS,
 } from '@/features/reservations/model/labels';
@@ -19,7 +19,7 @@ export function describeListScope(query: ReservationListQuery): string {
   if (query.clinicId) parts.push(formatClinicLabel(query.clinicId));
   if (query.experimentalRiskLevel)
     parts.push(
-      `${EXPERIMENTAL_RISK_LABELS[query.experimentalRiskLevel]} · ${resolveModelIdentity(query.modelKey).label}`,
+      `${formatRelativeBand(query.experimentalRiskLevel)} · ${resolveModelIdentity(query.modelKey).label}`,
     );
   return parts.join(' · ');
 }

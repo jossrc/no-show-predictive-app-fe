@@ -29,12 +29,12 @@ const HEADERS = [
   'Versión del modelo',
   'Probabilidad estimada de inasistencia',
   'Porcentaje estimado de inasistencia',
-  'Banda relativa de riesgo (experimental)',
+  'Banda relativa de riesgo',
   'Estado de gestión de retención',
   'Fecha y hora de contacto (America/Lima)',
   'ID de ejecución de predicción',
   'Fecha de estimación (UTC)',
-  'Política experimental',
+  'Política de bandas',
   'Origen de la reserva',
 ];
 
@@ -79,7 +79,7 @@ export function exportPriorityClients(params: URLSearchParams, now: Date): MockR
         score ? `${score.model.key}:${score.model.hash}` : null,
         score?.probability ?? null,
         score ? (score.probability * 100).toFixed(2) : null,
-        'Alto (exploratorio)',
+        'Alto',
         contact ? 'Campaña de retención enviada' : 'Gestión pendiente',
         contact ? limaStamp(contact.contactedAt, ' ') : null,
         score ? scoreRunId(reservation.id, score) : null,

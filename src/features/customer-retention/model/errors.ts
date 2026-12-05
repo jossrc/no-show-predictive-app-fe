@@ -1,9 +1,10 @@
+import { reasonMessage } from '@/features/prediction-models/model/validation-messages';
 import type { ApiError } from '@/lib/api/result';
 import { formatLimaDateTime } from '@/lib/dates/lima';
 
 /**
  * Textos de la gestión de retención para los conflictos del registro. Los motivos de
- * inelegibilidad llegan del backend en español y se muestran tal cual (sin recalcularlos).
+ * inelegibilidad los decide el backend; los ligados a la banda usan los textos centralizados.
  */
 export interface RetentionErrorText {
   title?: string;
@@ -15,7 +16,7 @@ export interface RetentionErrorText {
 const PREDICTION_NOT_LATEST = 'PREDICTION_NOT_LATEST';
 
 export function retentionErrorText(error: ApiError): RetentionErrorText {
-  const reasons = error.reasons.map((reason) => reason.message);
+  const reasons = error.reasons.map(reasonMessage);
   switch (error.code) {
     case 'RETENTION_NOT_ELIGIBLE':
       if (error.reasons.some((reason) => reason.code === PREDICTION_NOT_LATEST)) {

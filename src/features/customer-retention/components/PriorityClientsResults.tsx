@@ -14,11 +14,7 @@ import {
 } from '@/features/customer-retention/components/PriorityClientsStates';
 import { PriorityClientsTable } from '@/features/customer-retention/components/PriorityClientsTable';
 import { retentionListDiagnostics } from '@/features/customer-retention/model/diagnostics';
-import {
-  EXCEL_TEXT_NOTE,
-  EXPERIMENTAL_POLICY_NOTE,
-  EXPORT_SCOPE_NOTE,
-} from '@/features/customer-retention/model/labels';
+import { EXCEL_TEXT_NOTE, EXPORT_SCOPE_NOTE } from '@/features/customer-retention/model/labels';
 import { toPriorityClientRowView } from '@/features/customer-retention/model/priority-client-view';
 import type { RetentionQuery } from '@/features/customer-retention/model/query';
 import {
@@ -28,6 +24,10 @@ import {
   retentionPageNumber,
 } from '@/features/customer-retention/model/urls';
 import { resolveModelIdentity } from '@/features/prediction-models/model/model-identity';
+import {
+  bandPolicyUnavailable,
+  validationMessages,
+} from '@/features/prediction-models/model/validation-messages';
 import { CursorPagination } from '@/features/reservations/components/CursorPagination';
 import type { DiagnosticSection } from '@/lib/diagnostics/sections';
 
@@ -59,7 +59,7 @@ function ListNotes({ storeAvailable }: { storeAvailable: boolean }) {
   return (
     <div className="space-y-2 border-b px-5 py-3">
       {storeAvailable ? (
-        <Notice>{EXPERIMENTAL_POLICY_NOTE}</Notice>
+        <Notice>{validationMessages().highBandNotice}</Notice>
       ) : (
         <Notice tone="warning" title="Estimaciones no disponibles por ahora">
           No podemos consultar las estimaciones registradas: el listado puede estar incompleto.
@@ -141,11 +141,7 @@ export async function PriorityClientsResults({ query }: { query: RetentionQuery 
       <Toolbar list={list} query={query} diagnostics={diagnostics} />
       {list.experimentalClassificationUnavailable ? (
         // Sin política vigente para el modelo: no se clasifica; NO equivale a «sin riesgo alto».
-        <EmptyState
-          icon={ShieldOff}
-          title="Sin política experimental vigente"
-          description={`No existe una política experimental vigente para ${model}, por lo que no es posible identificar clientes prioritarios con este modelo. Esto no significa que no haya reservas con riesgo alto.`}
-        />
+        <EmptyState icon={ShieldOff} {...bandPolicyUnavailable(model)} />
       ) : (
         <Results list={list} query={query} />
       )}

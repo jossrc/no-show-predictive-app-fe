@@ -247,7 +247,8 @@ describe('Cliente HTTP servidor-servidor', () => {
   it('rechaza el modo LIVE en producción mientras no exista autenticación', async () => {
     vi.stubEnv('NODE_ENV', 'production');
     const result = await listReservations(query);
-    expect(!result.ok && result.error.message).toContain('HU-21/HU-22');
+    expect(!result.ok && result.error.message).toContain('autenticación y autorización');
+    expect(!result.ok && result.error.message).not.toMatch(/HU-\d/);
   });
 
   it('nunca incluye la credencial en los resultados devueltos a la interfaz', async () => {

@@ -16,15 +16,16 @@ import type {
 } from '@/features/operational-optimization/api/overbooking.contract';
 import { ChoiceGroup } from '@/features/operational-optimization/components/ChoiceGroup';
 import type { OperationalWrite } from '@/features/operational-optimization/components/use-operational-write';
-import {
-  EXPERIMENTAL_BAND_NOTICE,
-  OVERBOOKING_CONFIRMATION,
-} from '@/features/operational-optimization/model/labels';
+import { OVERBOOKING_CONFIRMATION } from '@/features/operational-optimization/model/labels';
 import {
   candidateLabel,
   eligibleCandidates,
 } from '@/features/operational-optimization/model/overbooking-view';
 import type { ModelKey } from '@/features/prediction-models/api/contract';
+import {
+  relativeBandLabel,
+  validationMessages,
+} from '@/features/prediction-models/model/validation-messages';
 import { formatLimaDateTime } from '@/lib/dates/lima';
 
 interface Props {
@@ -83,7 +84,7 @@ export function EnableOverbookingForm(props: Props) {
           options={candidates.map((candidate) => ({
             value: candidate.modelKey,
             label: candidateLabel(candidate),
-            description: `Banda relativa: Alto · ${formatLimaDateTime(candidate.scoredAt)}`,
+            description: `Banda relativa: ${relativeBandLabel('HIGH')} · ${formatLimaDateTime(candidate.scoredAt)}`,
           }))}
         />
       ) : (
@@ -91,13 +92,13 @@ export function EnableOverbookingForm(props: Props) {
           <p className="text-[13px]">
             Estimación que respalda la marca:{' '}
             <span className="font-medium tabular-nums">{candidateLabel(selected)}</span> · Banda
-            relativa: Alto
+            relativa: {relativeBandLabel('HIGH')}
           </p>
         )
       )}
       <Notice tone="warning" title="Confirma la habilitación">
         <p>{OVERBOOKING_CONFIRMATION}</p>
-        <p className="mt-1">{EXPERIMENTAL_BAND_NOTICE}</p>
+        <p className="mt-1">{validationMessages().highBandNotice}</p>
       </Notice>
       <DialogFooter>
         <DialogClose asChild>

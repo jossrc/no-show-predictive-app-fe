@@ -88,16 +88,17 @@ describe('HU-07 · ¿Asistió?', () => {
     });
   });
 
-  it('registrado: comparación por modelo, umbral provisional y aviso, sin edición', () => {
+  it('registrado: comparación por modelo, umbral de comparación y aviso, sin edición', () => {
     attendance(MOCK_IDS.pastRecorded);
     expect(screen.getByText('No asistió')).toBeVisible();
     const cards = screen.getAllByRole('listitem');
     expect(within(cards[0]!).getByText('Random Forest')).toBeVisible();
     expect(within(cards[0]!).getByText('Coincidió')).toBeVisible();
     expect(within(cards[1]!).getByText('XGBoost')).toBeVisible();
-    expect(screen.getAllByText('Umbral provisional: 50.00 %')).toHaveLength(2);
+    expect(screen.getAllByText('Umbral de comparación: 50.00 %')).toHaveLength(2);
     expect(screen.getByText(/distinto de las bandas Alto, Medio y Bajo/)).toBeVisible();
-    expect(screen.getByText(/no es evaluación científica final/)).toBeVisible();
+    expect(screen.getByText(/no es una evaluación del desempeño del modelo/)).toBeVisible();
+    expect(screen.queryByText(/provisional|experimental|no validad/i)).not.toBeInTheDocument();
     expect(screen.queryByRole('radio')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Editar|Corregir|Eliminar/ })).toBeNull();
   });

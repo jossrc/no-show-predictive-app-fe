@@ -58,7 +58,7 @@ describe('Registro de acciones de retención · confirmación', () => {
       ['Sede', 'Sede #7'],
       ['Modelo', 'Random Forest'],
       ['Estimación', '71.00 %'],
-      ['Banda relativa', 'Alto (exploratorio)'],
+      ['Banda relativa', 'Alto'],
     ]) {
       expect(dialog.getByText(term!).nextElementSibling).toHaveTextContent(value!);
     }

@@ -27,11 +27,11 @@ import type { RecordRetentionContactRequest } from '@/features/customer-retentio
 import { retentionErrorText } from '@/features/customer-retention/model/errors';
 import {
   CONTACT_CONFIRMATION,
-  EXPERIMENTAL_POLICY_NOTE,
   REGISTER_CAMPAIGN_LABEL,
 } from '@/features/customer-retention/model/labels';
 import { useOperationalWrite } from '@/features/operational-optimization/components/use-operational-write';
 import { WriteResultMessage } from '@/features/operational-optimization/components/WriteResultMessage';
+import { validationMessages } from '@/features/prediction-models/model/validation-messages';
 import type { ApiResult } from '@/lib/api/result';
 import { formatLimaDateTime } from '@/lib/dates/lima';
 
@@ -113,7 +113,7 @@ function DialogBody({
       {!settled && (
         <Notice tone="warning" title="Confirma el registro">
           <p>{CONTACT_CONFIRMATION}</p>
-          <p className="mt-1">{EXPERIMENTAL_POLICY_NOTE}</p>
+          <p className="mt-1">{validationMessages().highBandNotice}</p>
         </Notice>
       )}
       <DialogFooter>

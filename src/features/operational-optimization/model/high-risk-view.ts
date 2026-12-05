@@ -1,6 +1,7 @@
 import type { OverbookingSummary } from '@/features/operational-optimization/api/summary.contract';
 import type { ModelKey } from '@/features/prediction-models/api/contract';
 import { resolveModelIdentity } from '@/features/prediction-models/model/model-identity';
+import { relativeBandLabel } from '@/features/prediction-models/model/validation-messages';
 import type { ReservationListItem, ReservationStatus } from '@/features/reservations/api/contract';
 import { formatAppointmentContext, formatClinicLabel } from '@/features/reservations/model/labels';
 import { buildDetailHref } from '@/features/reservations/model/list-url';
@@ -21,7 +22,7 @@ export interface HighRiskRowView {
   time: string;
   clinicLabel: string;
   status: ReservationStatus;
-  /** p. ej. «Alto (exploratorio)»; null si el backend no devolvió banda para el modelo. */
+  /** p. ej. «Alto»; null si el backend no devolvió banda para el modelo. */
   bandLabel: string | null;
   /** p. ej. «Random Forest · 47.68 %»; null sin score persistido del modelo. */
   estimateText: string | null;
@@ -44,7 +45,9 @@ export function toHighRiskRowView(
     time: formatLimaTime(item.appointmentAt),
     clinicLabel: formatClinicLabel(item.clinicId),
     status: item.reservationStatus,
-    bandLabel: item.risk.experimentalRisk?.label ?? null,
+    bandLabel: item.risk.experimentalRisk
+      ? relativeBandLabel(item.risk.experimentalRisk.level)
+      : null,
     estimateText: score ? `${model} · ${formatPercentage(score.percentageNoShow)}` : null,
     overbooking: item.overbooking,
   };

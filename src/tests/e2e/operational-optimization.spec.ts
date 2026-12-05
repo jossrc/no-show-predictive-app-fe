@@ -49,7 +49,8 @@ test('estructura de la Figura 17: filtros, alto riesgo y seguimiento, sin jerga 
   for (const label of ['Fecha desde', 'Fecha hasta', 'Sede', 'Estado de la reserva', 'Modelo']) {
     await expect(filters.getByLabel(label)).toBeVisible();
   }
-  await expect(rowOf(page, highRisk(page), '900000000001010')).toContainText('Alto (exploratorio)');
+  await expect(rowOf(page, highRisk(page), '900000000001010')).toContainText('Alto');
+  await expect(rowOf(page, highRisk(page), '900000000001010')).not.toContainText('exploratorio');
   await expect(rowOf(page, highRisk(page), '900000000001012')).toContainText(
     'Habilitado para sobreasignación',
   );
@@ -107,7 +108,7 @@ test('HU-06: no elegible sin acción; 409 concurrente se informa y se relee', as
   await open(page, '/reservations/900000000001001');
   const management = region(page, 'Gestión operativa');
   await expect(management).toContainText('Este horario no se puede habilitar');
-  await expect(management).toContainText('La banda experimental de la predicción no es Alta');
+  await expect(management).toContainText('La banda relativa de la estimación no es Alta');
   await expect(management.getByRole('button', { name: /Habilitar/ })).toHaveCount(0);
 
   await open(page, PATH);
@@ -137,7 +138,7 @@ test('HU-07: registra la asistencia tras la cita y muestra la comparación por m
   await expect(management).toContainText('Random Forest');
   await expect(management).toContainText('No coincidió');
   await expect(management).toContainText('Coincidió');
-  await expect(management).toContainText('Umbral provisional: 50.00 %');
+  await expect(management).toContainText('Umbral de comparación: 50.00 %');
 
   await page.reload();
   await expect(region(page, 'Gestión operativa')).toContainText('Resultado registrado');

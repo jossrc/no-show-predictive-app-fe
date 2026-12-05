@@ -7,6 +7,7 @@ import {
   isKnownModelKey,
   resolveModelIdentity,
 } from '@/features/prediction-models/model/model-identity';
+import { relativeBandLabel } from '@/features/prediction-models/model/validation-messages';
 import {
   formatAppointmentContext,
   formatClientLabel,
@@ -37,7 +38,7 @@ export interface PriorityClientRowView {
   modelLabel: string;
   /** p. ej. «62,00 %» (score exploratorio sin redondear en el backend). */
   estimateText: string;
-  /** p. ej. «Alto (exploratorio)»; null si el backend no devolvió banda. */
+  /** p. ej. «Alto»; null si el backend no devolvió banda. */
   bandLabel: string | null;
   imported: boolean;
   retentionStatus: PriorityClient['retention']['status'];
@@ -74,7 +75,9 @@ export function toPriorityClientRowView(
   const { prediction, retention } = item;
   const modelLabel = resolveModelIdentity(prediction.modelKey).label;
   const estimateText = formatPercentage(prediction.percentageNoShow);
-  const bandLabel = prediction.experimentalRisk?.label ?? null;
+  const bandLabel = prediction.experimentalRisk
+    ? relativeBandLabel(prediction.experimentalRisk.level)
+    : null;
   return {
     reservationId: item.reservationId,
     clientId: item.clientId,

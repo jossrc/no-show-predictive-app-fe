@@ -31,8 +31,8 @@ const MESSAGES: Record<string, string> = {
   NOT_SCORED: 'La reserva no tiene una estimación persistida del modelo elegido',
   PREDICTION_NOT_LATEST:
     'La predicción indicada no es la última del modelo para esta reserva; vuelva a consultar',
-  EXPERIMENTAL_BAND_UNAVAILABLE: 'La estimación no tiene banda experimental research v2',
-  PREDICTION_NOT_HIGH: 'La banda experimental de la estimación no es Alta',
+  EXPERIMENTAL_BAND_UNAVAILABLE: 'La estimación no tiene una banda relativa asignada',
+  PREDICTION_NOT_HIGH: 'La banda relativa de la estimación no es Alta',
 };
 
 /** Cursor opaco firmado con el contexto: no puede reutilizarse con otros filtros u orden. */

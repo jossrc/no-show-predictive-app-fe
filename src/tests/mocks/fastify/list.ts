@@ -30,7 +30,11 @@ function selectedModel(params: URLSearchParams): string {
 
 function validateQuery(params: URLSearchParams): MockResponse | null {
   if (params.has('riskLevel') || params.get('sort') === 'riskLevel') {
-    return mockError(409, 'RISK_POLICY_UNAVAILABLE', 'Niveles de riesgo pendientes de validación');
+    return mockError(
+      409,
+      'RISK_POLICY_UNAVAILABLE',
+      'La clasificación por nivel de riesgo operativo no está habilitada',
+    );
   }
   const from = params.get('from') ?? '';
   const to = params.get('to') ?? '';

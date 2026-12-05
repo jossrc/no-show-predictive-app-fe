@@ -14,10 +14,8 @@ export const RETENTION_STATUS_LABELS: Readonly<Record<RetentionStatus, string>> 
 
 export const PRIORITY_SORT_LABELS: Readonly<Record<PrioritySortField, string>> = {
   appointmentAt: 'Fecha de la cita',
-  probabilityNoShow: 'Estimación (exploratoria)',
+  probabilityNoShow: 'Estimación',
 };
-
-export const HIGH_BAND_LABEL = 'Alto (exploratorio)';
 
 export const REGISTER_CAMPAIGN_LABEL = 'Registrar campaña';
 
@@ -26,9 +24,6 @@ export const CONTACT_CONFIRMATION =
 
 export const PRIORITY_SCOPE_TEXT =
   'Reservas programadas cuya cita está dentro de las próximas 72 horas y cuya última estimación del modelo elegido se ubica en la banda relativa Alta.';
-
-export const EXPERIMENTAL_POLICY_NOTE =
-  'La banda «Alto» es experimental y provisional: orienta la gestión, pero no es una certeza de inasistencia ni una clasificación operativa validada.';
 
 export const EXPORT_SCOPE_NOTE =
   'Se exportarán todas las reservas que cumplen los filtros aplicados, no solo las de esta página. El archivo se genera en el momento de la descarga: la ventana de 72 horas avanza y su contenido puede diferir de lo que ves ahora.';
