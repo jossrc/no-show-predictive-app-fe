@@ -41,6 +41,7 @@ import {
   pageNumberOf,
   toTrackingListQuery,
 } from '@/features/operational-optimization/model/urls';
+import { OUTCOME_COMPARISON } from '@/features/prediction-models/model/validation-messages';
 import { CursorPagination } from '@/features/reservations/components/CursorPagination';
 import type { ApiResult } from '@/lib/api/result';
 
@@ -146,11 +147,9 @@ export async function TrackingResults({ query }: { query: OperationalQuery }) {
             )}
           />
         )}
-        footer={(records) => (
+        footer={() => (
           <div className="border-t px-5 py-3">
-            <Notice>
-              {[...new Set(records.map((record) => record.comparisonNotice))].join(' ')}
-            </Notice>
+            <Notice>{OUTCOME_COMPARISON.note}</Notice>
           </div>
         )}
       />

@@ -2,14 +2,12 @@ import { CircleCheck, CircleX } from 'lucide-react';
 
 import { DescriptionList } from '@/components/shared/DescriptionList';
 import type { AttendanceOutcome } from '@/features/operational-optimization/api/attendance.contract';
-import {
-  ATTENDANCE_LABELS,
-  COMPARISON_THRESHOLD_NOTE,
-} from '@/features/operational-optimization/model/labels';
+import { ATTENDANCE_LABELS } from '@/features/operational-optimization/model/labels';
 import {
   type ComparisonView,
   toComparisonViews,
 } from '@/features/operational-optimization/model/outcome-view';
+import { OUTCOME_COMPARISON } from '@/features/prediction-models/model/validation-messages';
 import { formatLimaDateTime } from '@/lib/dates/lima';
 import { cn } from '@/lib/utils';
 
@@ -39,10 +37,9 @@ export function AttendanceRecord({ outcome }: { outcome: AttendanceOutcome }) {
               <ComparisonCard key={comparison.modelKey} comparison={comparison} />
             ))}
           </ul>
-          <p className="text-xs text-muted-foreground">{COMPARISON_THRESHOLD_NOTE}</p>
+          <p className="text-xs text-pretty text-muted-foreground">{OUTCOME_COMPARISON.note}</p>
         </div>
       )}
-      <p className="text-xs text-pretty text-muted-foreground">{outcome.comparisonNotice}</p>
     </div>
   );
 }
@@ -78,7 +75,7 @@ function ComparisonCard({ comparison }: { comparison: ComparisonView }) {
         </div>
       </dl>
       <p className="text-[11px] text-muted-foreground tabular-nums">
-        Umbral provisional: {comparison.thresholdText}
+        {OUTCOME_COMPARISON.thresholdLabel}: {comparison.thresholdText}
       </p>
     </li>
   );

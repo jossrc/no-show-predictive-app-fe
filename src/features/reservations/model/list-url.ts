@@ -4,12 +4,12 @@ import {
   type ReservationListFilters,
   type ReservationListQuery,
 } from '@/features/reservations/model/list-query';
-import { OPERATIONAL_PATH, RESERVATIONS_PATH } from '@/lib/routes';
+import { OPERATIONAL_PATH, RESERVATIONS_PATH, RETENTION_PATH } from '@/lib/routes';
 
 export { RESERVATIONS_PATH };
 const TRAIL_SEPARATOR = '.';
 /** Pantallas desde las que se abre el detalle y a las que se puede regresar. */
-const BACK_PATHS: readonly string[] = [RESERVATIONS_PATH, OPERATIONAL_PATH];
+const BACK_PATHS: readonly string[] = [RESERVATIONS_PATH, OPERATIONAL_PATH, RETENTION_PATH];
 
 /**
  * Parámetros enviados a Fastify. Se construyen campo a campo desde una lista blanca:
@@ -89,8 +89,8 @@ export function buildDetailHref(reservationId: string, listHref: string): string
 }
 
 /**
- * Acepta solo rutas internas del listado o de «Optimización operativa» (evita redirecciones
- * abiertas). Cualquier otro valor regresa al listado de reservas.
+ * Acepta solo rutas internas del listado, de «Optimización operativa» o de «Retención de
+ * clientes» (evita redirecciones abiertas). Cualquier otro valor regresa al listado de reservas.
  */
 export function resolveBackHref(raw: string | string[] | undefined): string {
   const value = Array.isArray(raw) ? raw[0] : raw;
@@ -105,7 +105,7 @@ export function resolveBackHref(raw: string | string[] | undefined): string {
 }
 
 export function backLinkLabel(backHref: string): string {
-  return backHref.startsWith(OPERATIONAL_PATH)
-    ? 'Volver a optimización operativa'
-    : 'Volver a reservas';
+  if (backHref.startsWith(OPERATIONAL_PATH)) return 'Volver a optimización operativa';
+  if (backHref.startsWith(RETENTION_PATH)) return 'Volver a retención de clientes';
+  return 'Volver a reservas';
 }

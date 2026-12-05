@@ -19,7 +19,6 @@ import {
   type HighRiskRowView,
   toHighRiskRowView,
 } from '@/features/operational-optimization/model/high-risk-view';
-import { EXPERIMENTAL_BAND_NOTICE } from '@/features/operational-optimization/model/labels';
 import type { OperationalQuery } from '@/features/operational-optimization/model/query';
 import {
   blockPageHrefs,
@@ -30,6 +29,7 @@ import {
 } from '@/features/operational-optimization/model/urls';
 import type { ModelKey } from '@/features/prediction-models/api/contract';
 import { resolveModelIdentity } from '@/features/prediction-models/model/model-identity';
+import { validationMessages } from '@/features/prediction-models/model/validation-messages';
 import { listReservations } from '@/features/reservations/api/reservations.server';
 import { CursorPagination } from '@/features/reservations/components/CursorPagination';
 import { ReservationStatusBadge } from '@/features/reservations/components/ReservationStatusBadge';
@@ -114,7 +114,7 @@ function BlockNotice({
   return (
     <div className="flex items-start justify-between gap-3 border-b px-5 py-3">
       {storeAvailable ? (
-        <Notice className="flex-1">{EXPERIMENTAL_BAND_NOTICE}</Notice>
+        <Notice className="flex-1">{validationMessages().highBandNotice}</Notice>
       ) : (
         <Notice tone="warning" className="flex-1">
           No podemos consultar las estimaciones ni la gestión operativa en este momento.

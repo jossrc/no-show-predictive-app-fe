@@ -1,4 +1,5 @@
 import type { MlHealth } from '@/features/prediction-models/api/contract';
+import { ML_SERVICE_STATUS_LABELS } from '@/features/prediction-models/model/validation-messages';
 import type { ApiResult } from '@/lib/api/result';
 import {
   type DiagnosticSection,
@@ -11,10 +12,9 @@ const SCOPE_NOTE =
 
 /** Disponibilidad del servicio ML para el diagnóstico. Nunca afirma que «todo está operativo». */
 export function describeMlHealth(result: ApiResult<MlHealth>): string {
-  if (!result.ok) return 'Sin verificar';
-  if (result.data.status === 'ok') return 'Disponible (uso exploratorio)';
-  if (result.data.status === 'disabled') return 'Deshabilitado en el backend';
-  return 'No disponible';
+  return result.ok
+    ? ML_SERVICE_STATUS_LABELS[result.data.status]
+    : ML_SERVICE_STATUS_LABELS.unverified;
 }
 
 /** Información de Health ML para el panel de desarrollo (no se muestra en producción). */

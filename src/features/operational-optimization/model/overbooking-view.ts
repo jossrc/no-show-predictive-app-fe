@@ -9,6 +9,10 @@ import {
   OVERBOOKING_NOT_ENABLED_LABEL,
 } from '@/features/operational-optimization/model/labels';
 import { resolveModelIdentity } from '@/features/prediction-models/model/model-identity';
+import {
+  reasonMessage,
+  relativeBandLabel,
+} from '@/features/prediction-models/model/validation-messages';
 import { formatLimaDateTime } from '@/lib/dates/lima';
 import { formatPercentage } from '@/lib/format/percentage';
 
@@ -38,13 +42,15 @@ export function modelLabel(modelKey: string): string {
   return resolveModelIdentity(modelKey).label;
 }
 
-/** Motivos de no elegibilidad (mensajes del backend), por reserva y por modelo, sin duplicados. */
+/** Motivos de no elegibilidad (códigos del backend), por reserva y por modelo, sin duplicados. */
 export function ineligibilityReasons(state: OverbookingState): string[] {
   const reservation = state.eligibility.reasons
     .filter((reason) => reason.code !== 'ALREADY_ENABLED')
-    .map((reason) => reason.message);
+    .map(reasonMessage);
   const perModel = state.eligibility.candidates.flatMap((candidate) =>
-    candidate.reasons.map((reason) => `${modelLabel(candidate.modelKey)}: ${reason.message}`),
+    candidate.reasons.map(
+      (reason) => `${modelLabel(candidate.modelKey)}: ${reasonMessage(reason)}`,
+    ),
   );
   return [...new Set([...reservation, ...perModel])];
 }
@@ -61,6 +67,6 @@ export function authorizationItems(authorization: OverbookingAuthorization) {
       term: 'Estimación al habilitar',
       value: formatPercentage(authorization.probabilityNoShowAtAuthorization * 100),
     },
-    { term: 'Banda relativa al habilitar', value: 'Alto (exploratorio)' },
+    { term: 'Banda relativa al habilitar', value: relativeBandLabel('HIGH') },
   ];
 }

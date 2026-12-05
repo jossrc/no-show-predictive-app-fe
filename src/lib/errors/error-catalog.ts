@@ -190,6 +190,27 @@ const CATALOG: Readonly<Record<string, ErrorPresentation>> = {
     description: 'Se muestra el resultado guardado; no se modificó.',
     retryable: false,
   },
+  // Gestión de retención: conflictos esperados cuando el listado quedó desactualizado.
+  RETENTION_NOT_ELIGIBLE: {
+    title: 'La reserva ya no cumple las condiciones',
+    description: 'No se registró la gestión. Revisa la información actualizada.',
+    retryable: false,
+  },
+  RETENTION_CONTACT_ALREADY_RECORDED: {
+    title: 'La gestión ya estaba registrada',
+    description: 'Se muestra la gestión registrada; no se modificó.',
+    retryable: false,
+  },
+  RESERVATION_CLIENT_MISMATCH: {
+    title: 'La información de la reserva cambió',
+    description: 'El cliente no corresponde a la reserva. Revisa la información actualizada.',
+    retryable: false,
+  },
+  FORBIDDEN_REQUEST: {
+    title: 'Solicitud no permitida',
+    description: 'La operación solo puede realizarse desde la propia aplicación.',
+    retryable: false,
+  },
   NETWORK_ERROR: SERVICE_DOWN,
   TIMEOUT: {
     title: 'El servicio tardó demasiado',

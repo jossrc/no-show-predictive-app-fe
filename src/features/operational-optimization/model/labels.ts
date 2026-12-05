@@ -19,9 +19,6 @@ export const OVERBOOKING_MEANING =
 export const OVERBOOKING_CONFIRMATION =
   'Se marcará este horario para evaluación posterior por Call Center. No se creará una nueva cita ni se modificará la agenda principal.';
 
-export const EXPERIMENTAL_BAND_NOTICE =
-  'La banda «Alto» es experimental y provisional: orienta la revisión, pero no es una certeza de inasistencia.';
-
 export const ATTENDANCE_LABELS: Readonly<Record<AttendanceStatus, string>> = {
   ATTENDED: 'Asistió',
   NO_SHOW: 'No asistió',
@@ -78,6 +75,3 @@ export const ATTENDANCE_BLOCKER_MESSAGES: Readonly<
 
 export const RECOVERY_REQUIRES_OVERBOOKING =
   'Primero debe habilitarse el horario para sobreasignación.';
-
-export const COMPARISON_THRESHOLD_NOTE =
-  'Umbral provisional de comparación; es distinto de las bandas Alto, Medio y Bajo.';

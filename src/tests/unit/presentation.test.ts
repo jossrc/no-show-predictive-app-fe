@@ -187,7 +187,8 @@ describe('Errores y disponibilidad', () => {
     });
     const [section] = healthDiagnostics(health);
     const text = JSON.stringify(section);
-    expect(text).toContain('Disponible (uso exploratorio)');
+    expect(text).toContain('"Disponible"');
+    expect(text).not.toMatch(/exploratori/);
     expect(text).toContain('no garantiza');
     expect(JSON.stringify(healthDiagnostics(httpError(503, 'X')))).toContain('Sin verificar');
   });

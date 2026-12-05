@@ -124,7 +124,10 @@ describe('Optimización operativa · Reservas con alto riesgo', () => {
     expect(
       newRow.getByRole('link', { name: 'Ver detalle de Reserva #900000000001010' }),
     ).toHaveAttribute('href', expect.stringContaining('back=%2Foperational-optimization'));
-    expect(screen.getByText(/experimental y provisional/)).toBeVisible();
+    expect(
+      screen.getByText(/orienta la priorización; no es una certeza de inasistencia/),
+    ).toBeVisible();
+    expect(screen.queryByText(/experimental|provisional/i)).not.toBeInTheDocument();
   });
 
   it('vacío explícito y error localizado (nunca una lista vacía falsa)', async () => {
@@ -185,7 +188,7 @@ describe('Optimización operativa · Seguimiento', () => {
     expect(row.getByText('No asistió')).toBeVisible();
     expect(row.getByText('Random Forest: Coincidió')).toBeVisible();
     expect(row.getByText('XGBoost: Coincidió')).toBeVisible();
-    expect(screen.getByText(/Umbral técnico provisional/)).toBeVisible();
+    expect(screen.getByText(/umbral de referencia fijo/)).toBeVisible();
   });
 
   it('espacios recuperados: false es «No recuperado»; error 422 con acción propia', async () => {

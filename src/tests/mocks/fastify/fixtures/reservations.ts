@@ -158,6 +158,8 @@ export const REASON_MESSAGES: Readonly<Record<string, string>> = {
   RESCHEDULED_WITHOUT_ORIGINAL_SNAPSHOT:
     'La cita fue reprogramada y no existe instantánea original de la reserva',
   RESERVATION_NOT_SCHEDULED: 'La reserva no está programada (cancelada, pasada o excluida)',
+  HISTORY_COVERAGE_INCOMPLETE:
+    'El historial de asistencia disponible no cubre hasta la creación de la reserva',
 };
 
 export function toReasons(codes: readonly string[]) {
@@ -190,12 +192,14 @@ export function toReservationBody(reservation: MockReservation, now: Date) {
     clientId: reservation.clientId,
     clinicId: reservation.clinicId,
     appointmentAt: appointmentAt(reservation, now),
-    bookingCreatedAt: limaInstant(-20, '16:00', now),
+    bookingCreatedAt: reservation.fixedBookingCreatedAt ?? limaInstant(-20, '16:00', now),
     reservationStatus: reservation.status,
     sourceClassification: SOURCE_CLASSIFICATIONS[reservation.status],
     hasRescheduleEvent: reservation.rescheduled ?? false,
     classificationCutoffAt: CUTOFF,
     sourceFreshness: reservation.stale ? 'STALE_CLASSIFICATION' : 'CURRENT',
+    origin: reservation.origin ?? 'SOURCE',
+    importBatchId: reservation.importBatchId ?? null,
   } as const;
 }
 

@@ -1,7 +1,12 @@
-import type { z } from 'zod';
+import { z } from 'zod';
 
-import type { ApiReason, ApiResult } from '@/lib/api/result';
-import { errorEnvelopeSchema, reasonSchema } from '@/lib/api/schemas';
+import type { ApiErrorDetails, ApiFailure, ApiReason, ApiResult } from '@/lib/api/result';
+import {
+  decimalIdSchema,
+  errorEnvelopeSchema,
+  isoDateTimeSchema,
+  reasonSchema,
+} from '@/lib/api/schemas';
 import { httpFailure, invalidResponseFailure } from '@/lib/errors/api-errors';
 
 type ParsedBody = { kind: 'empty' } | { kind: 'json'; value: unknown } | { kind: 'invalid' };
@@ -38,6 +43,28 @@ function readReasons(details: Record<string, unknown> | undefined): ApiReason[] 
   return parsed.success ? parsed.data : [];
 }
 
+const columnsSchema = z.array(z.string().max(128)).max(64);
+const maxRowsSchema = z.number().int().positive();
+const existingContactSchema = z.object({
+  contactId: decimalIdSchema,
+  contactedAt: isoDateTimeSchema,
+  modelKey: z.string().max(64),
+  predictionRunId: z.string().max(64),
+});
+
+/** Lista blanca de `error.details`: cada dato se valida por separado y el resto se descarta. */
+function readDetails(details: Record<string, unknown> | undefined): ApiErrorDetails | undefined {
+  if (!details) return undefined;
+  const result: ApiErrorDetails = {};
+  const columns = columnsSchema.safeParse(details.columns);
+  if (columns.success) result.columns = columns.data;
+  const maxRows = maxRowsSchema.safeParse(details.maxRows);
+  if (maxRows.success) result.maxRows = maxRows.data;
+  const contact = existingContactSchema.safeParse(details);
+  if (contact.success) result.existingContact = contact.data;
+  return Object.keys(result).length > 0 ? result : undefined;
+}
+
 function genericHttpMessage(status: number): string {
   return status >= 500
     ? 'El backend no está disponible en este momento.'
@@ -60,6 +87,7 @@ function toHttpFailure(status: number, body: ParsedBody, requestId: string | nul
   }
 
   const { error } = envelope.data;
+  const details = readDetails(error.details);
   return httpFailure({
     status,
     code: error.code,
@@ -67,7 +95,17 @@ function toHttpFailure(status: number, body: ParsedBody, requestId: string | nul
     requestId,
     reasons: readReasons(error.details),
     fieldErrors: (error.errors ?? []).map(({ field, message }) => ({ field, message })),
+    ...(details ? { details } : {}),
   });
+}
+
+/**
+ * Interpreta una respuesta no exitosa con el sobre de error JSON de Fastify. La usan también las
+ * descargas: un error nunca se entrega como archivo.
+ */
+export async function interpretFailure(response: Response): Promise<ApiFailure> {
+  const body = await readBody(response);
+  return toHttpFailure(response.status, body, readRequestId(body, response));
 }
 
 /**

@@ -60,7 +60,9 @@ describe('HU-06 · Habilitar para sobreasignación', () => {
         'Se marcará este horario para evaluación posterior por Call Center. No se creará una nueva cita ni se modificará la agenda principal.',
       ),
     ).toBeVisible();
-    expect(dialog.getByText(/experimental y provisional/)).toBeVisible();
+    expect(
+      dialog.getByText(/orienta la priorización; no es una certeza de inasistencia/),
+    ).toBeVisible();
     const confirm = dialog.getByRole('button', { name: 'Confirmar habilitación' });
     expect(confirm).toBeDisabled(); // ambos modelos son elegibles: la elección es explícita
     await user.click(dialog.getByRole('radio', { name: /XGBoost · 91.59 %/ }));
@@ -103,7 +105,9 @@ describe('HU-06 · Habilitar para sobreasignación', () => {
     );
     const { dialog } = await openDialog();
     expect(await dialog.findByText('Este horario no se puede habilitar')).toBeVisible();
-    expect(dialog.getByText(/Random Forest: La banda experimental/)).toBeVisible();
+    expect(
+      dialog.getByText(/Random Forest: La banda relativa de la estimación no es Alta/),
+    ).toBeVisible();
     expect(
       dialog.queryByRole('button', { name: 'Confirmar habilitación' }),
     ).not.toBeInTheDocument();

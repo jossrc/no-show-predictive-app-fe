@@ -8,7 +8,7 @@ import { ThemeProvider } from '@/providers/ThemeProvider';
 vi.mock('next/navigation', () => ({ usePathname: () => '/reservations/900000000001001' }));
 
 describe('Layout general', () => {
-  it('navegación compacta (reservas y optimización operativa), con ruta activa en el detalle', () => {
+  it('navegación compacta (cuatro módulos), con ruta activa en el detalle', () => {
     render(
       <ThemeProvider>
         <AppShell>
@@ -18,12 +18,17 @@ describe('Layout general', () => {
     );
     const navigation = screen.getByRole('navigation', { name: 'Navegación principal' });
     const links = within(navigation).getAllByRole('link');
-    expect(links).toHaveLength(2);
+    expect(links).toHaveLength(4);
     expect(links[0]).toHaveTextContent('Reservas');
     expect(links[0]).toHaveAttribute('aria-current', 'page');
     expect(links[1]).toHaveAccessibleName('Optimización operativa');
     expect(links[1]).toHaveAttribute('href', '/operational-optimization');
     expect(links[1]).not.toHaveAttribute('aria-current');
+    expect(links[2]).toHaveAccessibleName('Retención de clientes');
+    expect(links[2]).toHaveAttribute('href', '/customer-retention');
+    expect(links[3]).toHaveAccessibleName('Importación de reservas');
+    expect(links[3]).toHaveAttribute('href', '/reservation-import');
+    for (const link of links.slice(1)) expect(link).not.toHaveAttribute('aria-current');
     for (const removed of ['Reportes', 'Configuración', 'Modelos', 'Inicio']) {
       expect(screen.queryByRole('link', { name: removed })).not.toBeInTheDocument();
     }

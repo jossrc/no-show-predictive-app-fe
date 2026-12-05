@@ -1,6 +1,5 @@
 import {
   MOCK_IDS,
-  MOCK_RESERVATIONS,
   type MockReservation,
   mockRunId,
   type MockScore,
@@ -10,6 +9,7 @@ import {
 } from '@/tests/mocks/fastify/fixtures/reservations';
 import { riskAssessment, riskFactors } from '@/tests/mocks/fastify/fixtures/risk';
 import { clientHistory, reservationDetail } from '@/tests/mocks/fastify/fixtures/support';
+import { findMockReservation } from '@/tests/mocks/fastify/mock-reservations';
 import {
   handleOperationalReservationRoute,
   operationalStatusFor,
@@ -27,6 +27,14 @@ const NOT_SCORABLE_IDS = new Set<string>([
   MOCK_IDS.stale,
   MOCK_IDS.cancelled,
 ]);
+
+/** Reservas importadas: sin evidencia temporal suficiente, la estimación no es posible. */
+function isNotScorable(reservation: MockReservation): boolean {
+  return (
+    NOT_SCORABLE_IDS.has(reservation.id) ||
+    (reservation.origin === 'IMPORT' && reservation.availability === 'NOT_SCORABLE')
+  );
+}
 
 function notFound(): MockResponse {
   return mockError(404, 'RESERVATION_NOT_FOUND', 'Reserva no encontrada');
@@ -60,7 +68,7 @@ function predict(reservation: MockReservation, rawBody: string | null, now: Date
   const requested = body ? requestedScores(reservation.id, body) : null;
   if (!body || !requested)
     return mockError(400, 'REQUEST_VALIDATION_ERROR', 'La solicitud no pudo ser procesada');
-  if (NOT_SCORABLE_IDS.has(reservation.id)) {
+  if (isNotScorable(reservation)) {
     return mockError(
       409,
       'NOT_SCORABLE',
@@ -90,7 +98,7 @@ function predict(reservation: MockReservation, rawBody: string | null, now: Date
 }
 
 function factors(reservation: MockReservation, params: URLSearchParams, now: Date): MockResponse {
-  if (NOT_SCORABLE_IDS.has(reservation.id)) {
+  if (isNotScorable(reservation)) {
     return mockError(
       409,
       'EXPLANATION_SNAPSHOT_UNAVAILABLE',
@@ -131,7 +139,7 @@ export function handleReservationRoute(
   now: Date,
 ): MockResponse {
   const match = /^\/api\/v1\/reservations\/(\d+)(\/[a-z/-]+)?$/.exec(url.pathname);
-  const reservation = MOCK_RESERVATIONS.find((item) => item.id === match?.[1]);
+  const reservation = findMockReservation(match?.[1]);
   if (!match || !reservation) return notFound();
 
   const suffix = match[2] ?? '';
